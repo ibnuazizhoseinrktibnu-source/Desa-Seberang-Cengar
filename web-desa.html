@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Resmi Desa Seberang Cengar</title>
+    <style>
+        /* --- RESET & BASIC STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            background-color: #1b4d3e; 
+            color: #fff;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .container {
+            width: 85%;
+            margin: auto;
+            overflow: hidden;
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo h1 {
+            font-size: 22px;
+            letter-spacing: 1px;
+        }
+        .logo p {
+            font-size: 12px;
+            color: #f1c40f; 
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+        nav ul li {
+            margin-left: 20px;
+        }
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        nav ul li a:hover {
+            color: #f1c40f;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), url('https://images.unsplash.com/photo-1508873696983-2df519f6f010?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            height: 60vh;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            text-align: center;
+        }
+        .hero-content {
+            width: 100%;
+        }
+        .hero h2 {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #eaeded;
+        }
+
+        /* --- SECTION GENERAL --- */
+        section {
+            padding: 60px 0;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        .section-title h2 {
+            font-size: 32px;
+            color: #1b4d3e;
+            margin-bottom: 10px;
+        }
+        .section-title::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background-color: #f1c40f;
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* --- PROFIL & VISI MISI --- */
+        .about-text p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        .visi-misi {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-top: 40px;
+        }
+        .visi-misi h3 {
+            color: #1b4d3e;
+            margin-bottom: 10px;
+            border-left: 4px solid #f1c40f;
+            padding-left: 10px;
+        }
+        .visi-misi ol {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        .visi-misi ol li {
+            margin-bottom: 8px;
+        }
+
+        /* --- INFO LIVE (PETA & WEATHER DASHBOARD STYLE) --- */
+        .info-live {
+            background-color: #f4f7f6;
+        }
+        .live-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+        .map-box iframe {
+            width: 100%;
+            height: 350px;
+            border: 0;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        
+        /* --- STYLE CUSTOM WEATHER DASHBOARD --- */
+        .weather-dashboard {
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            height: 350px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .weather-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        .weather-location h3 {
+            font-size: 24px;
+            color: #111;
+            font-weight: 700;
+        }
+        .weather-location p {
+            font-size: 13px;
+            color: #666;
+            margin-top: 2px;
+        }
+        .weather-time {
+            text-align: right;
+        }
+        .time-digital {
+            font-size: 32px;
+            color: #0066ff;
+            font-weight: 700;
+            line-height: 1;
+        }
+        .time-zone {
+            font-size: 12px;
+            color: #666;
+            margin-top: 4px;
+        }
+        .weather-body {
+            background: #ffffff;
+            border: 1px solid #eaeaea;
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            margin-top: 15px;
+        }
+        .temp-display {
+            font-size: 56px;
+            color: #0066ff;
+            font-weight: 700;
+            letter-spacing: -1px;
+            line-height: 1;
+        }
+        .temp-meta {
+            font-size: 14px;
+            color: #444;
+        }
+        .temp-meta .realfeel {
+            font-weight: 600;
+            color: #111;
+            margin-bottom: 4px;
+        }
+        .temp-meta .details {
+            color: #666;
+            font-size: 13px;
+        }
+        .weather-desc {
+            font-size: 14px;
+            color: #555;
+            margin-top: 8px;
+        }
+
+        /* --- LAYANAN / FITUR --- */
+        .layanan {
+            background-color: #eaeded;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        .card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .card h3 {
+            margin-bottom: 12px;
+            color: #1b4d3e;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #113327;
+            color: #fff;
+            text-align: center;
+            padding: 30px 0;
+            font-size: 14px;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            nav ul {
+                margin-top: 15px;
+            }
+            nav ul li {
+                margin: 0 10px;
+            }
+            .hero h2 {
+                font-size: 28px;
+            }
+            .live-grid {
+                grid-template-columns: 1fr;
+            }
+            .weather-dashboard {
+                height: auto;
+            }
+            .weather-body {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-container">
+            <div class="logo">
+                <h1>Desa Seberang Cengar</h1>
+                <p>Kec. Kuantan Mudik, Kab. Kuantan Singingi, RIAU</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Beranda</a></li>
+                    <li><a href="#tentang">Profil</a></li>
+                    <li><a href="#info-daerah">Peta & Cuaca</a></li>
+                    <li><a href="#layanan">Layanan</a></li>
+                    <li><a href="#kontak">Kontak</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content container">
+            <h2>Selamat Datang di Portal Resmi Desa Seberang Cengar</h2>
+            <p>Mewujudkan Tata Kelola Pemerintahan Desa yang Transparan, Adil, dan Sejahtera.</p>
+        </div>
+    </section>
+
+    <section id="tentang">
+        <div class="container">
+            <div class="section-title">
+                <h2>Profil Desa</h2>
+            </div>
+            <div class="about-text">
+                <p><strong>Desa Seberang Cengar</strong> merupakan salah satu desa yang terletak di wilayah Kecamatan Kuantan Mudik, Kabupaten Kuantan Singingi, Provinsi RIAU. Berada di lingkungan asri khas Kuantan Singingi, masyarakat desa menjunjung tinggi nilai gotong royong dan adat istiadat kearifan lokal yang kuat.</p>
+                <p>Sebagian besar masyarakat Desa Seberang Cengar mengandalkan sektor pertanian dan perkebunan sebagai mata pencaharian utama. Melalui program kerja yang terencana, pemerintah desa berkomitmen penuh untuk mendorong keterbukaan informasi publik dan peningkatan pelayanan digital bagi warga desa.</p>
+            </div>
+
+            <div class="visi-misi">
+                <h3>Visi</h3>
+                <p><em>"Terwujudnya Desa Seberang Cengar yang maju, mandiri, sejahtera, serta unggul dalam pelayanan publik berbasis teknologi dan nilai-nilai religius budaya lokal."</em></p>
+                <br>
+                <h3>Misi</h3>
+                <ol>
+                    <li>Meningkatkan kualitas pelayanan administrasi publik yang cepat, transparan, dan bebas pungli.</li>
+                    <li>Mengoptimalkan potensi pertanian, perkebunan, dan UMKM desa guna meningkatkan kesejahteraan ekonomi warga.</li>
+                    <li>Membangun serta merawat infrastruktur sarana dan prasarana desa secara merata dan berkelanjutan.</li>
+                    <li>Melestarikan nilai budaya luhur serta mempererat persatuan masyarakat desa yang harmonis.</li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <section id="info-daerah" class="info-live">
+        <div class="container">
+            <div class="section-title">
+                <h2>Peta & Kondisi Cuaca Terkini</h2>
+            </div>
+            <div class="live-grid">
+                <div class="map-box">
+                    <iframe src="https://maps.google.com/maps?q=Seberang%20Cengar,%20Kuantan%20Mudik,%20Kuantan%20Singingi&t=&z=13&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+                
+                <div class="weather-dashboard">
+                    <div class="weather-header">
+                        <div class="weather-location">
+                            <h3 id="loc-name">Desa Seberang Cengar, RIAU</h3>
+                            <p>Prakiraan Cuaca — Data Live Open-Meteo</p>
+                        </div>
+                        <div class="weather-time">
+                            <div class="time-digital" id="clock">00.00.00</div>
+                            <div class="time-zone">WIB (UTC+7)<br><span style="font-size:10px; color:#999;">Update: Terkini</span></div>
+                        </div>
+                    </div>
+                    
+                    <div class="weather-body">
+                        <div>
+                            <div class="temp-display" id="temp-val">--.-°C</div>
+                            <div class="weather-desc" id="weather-status">Memuat data...</div>
+                        </div>
+                        <div class="temp-meta">
+                            <div class="realfeel">RealFeel <span id="real-feel">--.-°C</span></div>
+                            <div class="details">
+                                Kecepatan Angin: <span id="wind-speed">--</span> km/j <br>
+                                Kelembabpan: <span id="humidity">--</span>% <br>
+                                Kualitas Udara: Baik
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="layanan" class="layanan">
+        <div class="container">
+            <div class="section-title">
+                <h2>Layanan Masyarakat</h2>
+            </div>
+            <div class="grid">
+                <div class="card">
+                    <h3>📄 Administrasi</h3>
+                    <p>Kemudahan pengurusan administrasi kependudukan seperti surat pengantar KTP, KK, Akta Kelahiran, dan Surat Keterangan Usaha (SKU).</p>
+                </div>
+                <div class="card">
+                    <h3>🌾 Aspirasi & Pengaduan</h3>
+                    <p>Wadah interaktif bagi warga Seberang Cengar untuk memberikan masukan, laporan, atau kritik demi membangun kinerja desa yang lebih baik.</p>
+                </div>
+                <div class="card">
+                    <h3>📢 Informasi Desa</h3>
+                    <p>Portal berita aktual seputar agenda gotong royong, penyaluran bantuan pemerintah, program pemberdayaan, dan kegiatan kepemudaan desa.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="kontak">
+        <div class="container">
+            <div class="section-title">
+                <h2>Hubungi Kami</h2>
+            </div>
+            <div style="text-align: center; max-width: 650px; margin: auto; font-size: 16px;">
+                <p style="margin-bottom: 10px;"><strong>Kantor Pemerintah Desa Seberang Cengar</strong></p>
+                <p>Kecamatan Kuantan Mudik, Kabupaten Kuantan Singingi, Provinsi RIAU, Indonesia.</p>
+                <p style="margin-top: 10px;"><strong>Email:</strong> info@seberangcengar.desa.id</p>
+                <p><strong>Jam Pelayanan:</strong> Senin - Jumat (08.00 - 15.00 WIB)</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Pemerintah Desa Seberang Cengar. Semua Hak Dilindungi.</p>
+        </div>
+    </footer>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('clock').innerText = `${hours}.${minutes}.${seconds}`;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        async function getWeatherData() {
+            const lat = -0.54; 
+            const lon = 101.54;
+            const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&timezone=Asia/Jakarta`;
+            
+            try {
+                const response = await fetch(url);
+                const data = await response.json();
+                const current = data.current;
+
+                document.getElementById('temp-val').innerText = `${current.temperature_2m.toFixed(1)}°C`;
+                document.getElementById('real-feel').innerText = `${current.apparent_temperature.toFixed(1)}°C`;
+                document.getElementById('wind-speed').innerText = current.wind_speed_10m.toFixed(1);
+                document.getElementById('humidity').innerText = current.relative_humidity_2m;
+
+                const code = current.weather_code;
+                let statusText = "Cerah";
+                if (code >= 1 && code <= 3) statusText = "Berawan";
+                else if (code >= 45 && code <= 48) statusText = "Kabut";
+                else if (code >= 51 && code <= 67) statusText = "Gerimis/Hujan Ringan";
+                else if (code >= 71 && code <= 77) statusText = "Salju";
+                else if (code >= 80 && code <= 82) statusText = "Hujan Lebat";
+                else if (code >= 95) statusText = "Hujan Badai Petir";
+
+                document.getElementById('weather-status').innerText = statusText;
+
+            } catch (error) {
+                console.error("Gagal memuat API Cuaca:", error);
+                document.getElementById('weather-status').innerText = "Gagal memuat data cuaca";
+            }
+        }
+        getWeatherData();
+    </script>
+</body>
+</html>
